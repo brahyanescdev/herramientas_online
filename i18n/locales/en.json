@@ -1,0 +1,83 @@
+{
+  "nav": {
+    "title": "Credit Simulator",
+    "subtitle": "Calculate your payment and amortization schedule for free"
+  },
+  "form": {
+    "title": "Loan Details",
+    "amount": "Loan Amount",
+    "termMonths": "Term (months)",
+    "annualRate": "Annual Interest Rate (%)",
+    "calculate": "Calculate",
+    "clear": "Clear",
+    "amountHint": "e.g. 10000",
+    "termHint": "e.g. 12, 24, 36...",
+    "rateHint": "e.g. 12 for 12% per year",
+    "validation": {
+      "required": "This field is required",
+      "positive": "Must be greater than 0",
+      "rateMax": "Rate cannot exceed 100%",
+      "termMax": "Term cannot exceed 600 months"
+    }
+  },
+  "results": {
+    "title": "Simulation Results",
+    "monthlyPayment": "Monthly Payment",
+    "totalInterest": "Total Interest",
+    "totalPayment": "Total Payment",
+    "loanAmount": "Loan Amount",
+    "termMonths": "Term",
+    "annualRate": "Annual Rate",
+    "months": "months",
+    "calculatedAt": "Calculated on"
+  },
+  "table": {
+    "title": "Amortization Schedule",
+    "period": "#",
+    "payment": "Payment",
+    "principal": "Principal",
+    "interest": "Interest",
+    "balance": "Balance",
+    "rowsPerPage": "Rows per page",
+    "noData": "No data. Enter loan details and click Calculate."
+  },
+  "chart": {
+    "title": "Payment Breakdown",
+    "principal": "Principal",
+    "interest": "Interest",
+    "balance": "Remaining balance",
+    "period": "Month"
+  },
+  "export": {
+    "title": "Export",
+    "excel": "Download Excel",
+    "googleSheets": "Export to Google Sheets",
+    "connecting": "Connecting to Google...",
+    "success": "Spreadsheet created successfully!",
+    "error": "Export failed. Please try again.",
+    "noData": "No data to export. Please calculate first."
+  },
+  "tabs": {
+    "addTab": "New simulation",
+    "defaultName": "Simulation",
+    "renameTitle": "Rename simulation",
+    "renameLabel": "Name",
+    "renameCancel": "Cancel",
+    "renameSave": "Save",
+    "closeConfirm": "Close this simulation?",
+    "closeYes": "Close",
+    "closeNo": "Cancel"
+  },
+  "footer": {
+    "text": "Free Credit Simulator · Online Loan Calculator · {year}"
+  },
+  "theme": {
+    "light": "Light mode",
+    "dark": "Dark mode"
+  },
+  "seo": {
+    "title": "Free Credit Simulator | Online Loan Calculator",
+    "description": "Free online credit and loan simulator. Calculate your monthly payment, total interest, and full amortization schedule. Export to Excel or Google Sheets. Simulador de crédito gratis.",
+    "keywords": "loan simulator free, credit calculator online, amortization schedule, mortgage calculator, monthly payment calculator, simulador de credito gratis, calculadora de prestamo, loan amortization, interest calculator, free loan calculator"
+  }
+}

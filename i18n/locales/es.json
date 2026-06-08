@@ -1,0 +1,83 @@
+{
+  "nav": {
+    "title": "Simulador de Crédito",
+    "subtitle": "Calcula tu cuota y tabla de amortización gratis"
+  },
+  "form": {
+    "title": "Datos del Préstamo",
+    "amount": "Monto del préstamo",
+    "termMonths": "Plazo (meses)",
+    "annualRate": "Tasa de interés anual (%)",
+    "calculate": "Calcular",
+    "clear": "Limpiar",
+    "amountHint": "Ej: 10000",
+    "termHint": "Ej: 12, 24, 36...",
+    "rateHint": "Ej: 12 para 12% anual",
+    "validation": {
+      "required": "Este campo es obligatorio",
+      "positive": "Debe ser mayor que 0",
+      "rateMax": "La tasa no puede superar el 100%",
+      "termMax": "El plazo no puede superar los 600 meses"
+    }
+  },
+  "results": {
+    "title": "Resultados de la Simulación",
+    "monthlyPayment": "Cuota Mensual",
+    "totalInterest": "Total Intereses",
+    "totalPayment": "Total a Pagar",
+    "loanAmount": "Monto del Préstamo",
+    "termMonths": "Plazo",
+    "annualRate": "Tasa Anual",
+    "months": "meses",
+    "calculatedAt": "Calculado el"
+  },
+  "table": {
+    "title": "Tabla de Amortización",
+    "period": "#",
+    "payment": "Cuota",
+    "principal": "Capital",
+    "interest": "Interés",
+    "balance": "Saldo",
+    "rowsPerPage": "Filas por página",
+    "noData": "No hay datos. Ingresa los datos del préstamo y haz clic en Calcular."
+  },
+  "chart": {
+    "title": "Distribución del Pago",
+    "principal": "Capital",
+    "interest": "Intereses",
+    "balance": "Saldo pendiente",
+    "period": "Mes"
+  },
+  "export": {
+    "title": "Exportar",
+    "excel": "Descargar Excel",
+    "googleSheets": "Exportar a Google Sheets",
+    "connecting": "Conectando con Google...",
+    "success": "¡Hoja de cálculo creada con éxito!",
+    "error": "Error al exportar. Por favor intente nuevamente.",
+    "noData": "No hay datos para exportar. Calcule primero."
+  },
+  "tabs": {
+    "addTab": "Nueva simulación",
+    "defaultName": "Simulación",
+    "renameTitle": "Renombrar simulación",
+    "renameLabel": "Nombre",
+    "renameCancel": "Cancelar",
+    "renameSave": "Guardar",
+    "closeConfirm": "¿Cerrar esta simulación?",
+    "closeYes": "Cerrar",
+    "closeNo": "Cancelar"
+  },
+  "footer": {
+    "text": "Simulador de Crédito Gratis · Calculadora de Préstamo Online · {year}"
+  },
+  "theme": {
+    "light": "Modo claro",
+    "dark": "Modo oscuro"
+  },
+  "seo": {
+    "title": "Simulador de Crédito Gratis | Calculadora de Préstamo Online",
+    "description": "Calcula tu cuota mensual, tabla de amortización y costo total del préstamo. Simulador de crédito gratis online. Exporta a Excel o Google Sheets. Credit simulator free.",
+    "keywords": "simulador de credito gratis, calculadora de prestamo, tabla de amortizacion, cuota mensual, calculadora hipotecaria, simulador prestamo, loan simulator free, credit calculator online, mortgage calculator, calculadora de credito, amortizacion prestamo, interes compuesto"
+  }
+}
