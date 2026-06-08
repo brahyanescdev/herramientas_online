@@ -19,6 +19,7 @@ export interface Simulation {
   amount: number | null
   termMonths: number | null
   annualRate: number | null
+  currency: string
   result: SimulationResult | null
   calculatedAt: string | null
 }

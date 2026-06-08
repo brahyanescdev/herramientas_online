@@ -4,6 +4,18 @@ export default defineNuxtConfig({
   compatibilityDate: '2025-06-01',
   ssr: false,
 
+  experimental: {
+    viteEnvironmentApi: true,
+  },
+
+  imports: {
+    dirs: [
+      'composables',
+      'composables/ruleta',
+      'composables/simulador',
+    ],
+  },
+
   modules: [
     'vuetify-nuxt-module',
     '@pinia/nuxt',
@@ -14,6 +26,7 @@ export default defineNuxtConfig({
 
   // Prefix por directorio para evitar conflictos de nombres entre herramientas
   components: [
+    { path: '~/components', prefix: '', pathPrefix: false },
     { path: '~/components/ruleta', prefix: 'Ruleta', pathPrefix: false },
     { path: '~/components/simulador', prefix: 'Simulador', pathPrefix: false },
   ],
@@ -75,7 +88,7 @@ export default defineNuxtConfig({
     ],
     defaultLocale: 'es',
     lazy: true,
-    langDir: 'i18n/locales/',
+    langDir: 'locales/',
     strategy: 'no_prefix',
     detectBrowserLanguage: {
       useCookie: true,
@@ -83,7 +96,7 @@ export default defineNuxtConfig({
       redirectOn: 'root',
       fallbackLocale: 'es',
     },
-    vueI18n: './i18n/i18n.config.ts',
+    vueI18n: './i18n.config.ts',
   },
 
   runtimeConfig: {

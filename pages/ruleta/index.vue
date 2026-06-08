@@ -3,8 +3,11 @@
     <!-- Header -->
     <header class="flex items-center justify-between">
       <div class="flex items-center gap-3">
-        <NuxtLink to="/" class="text-slate-400 hover:text-indigo-600 transition-colors text-sm font-medium">
-          ← Inicio
+        <NuxtLink
+          to="/"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-sm font-medium text-slate-600 hover:bg-indigo-50 hover:border-indigo-300 hover:text-indigo-700 transition-all no-underline"
+        >
+          ← Menú
         </NuxtLink>
         <h1 class="text-2xl font-extrabold text-indigo-700 tracking-tight">
           🎡 {{ t('appTitle') }}

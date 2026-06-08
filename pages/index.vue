@@ -1,65 +1,99 @@
 <template>
-  <div class="min-h-screen bg-gradient-to-br from-slate-50 via-indigo-50 to-purple-50">
+  <div class="min-h-screen bg-white">
+
+    <!-- Top leaderboard banner (desktop) -->
+    <div class="hidden sm:flex justify-center pt-4 px-6">
+      <AdBannerSlot size="728x90" />
+    </div>
+    <!-- Top banner (mobile) -->
+    <div class="flex sm:hidden justify-center pt-4 px-4">
+      <AdBannerSlot size="320x50" />
+    </div>
+
     <!-- Header -->
-    <header class="py-12 px-4 text-center">
-      <div class="max-w-3xl mx-auto">
-        <h1 class="text-4xl sm:text-5xl font-extrabold text-indigo-700 tracking-tight mb-3">
-          🛠️ Herramientas Online
+    <header class="pt-10 pb-10 px-6 text-center">
+      <div class="max-w-2xl mx-auto">
+        <p class="text-xs font-semibold tracking-widest text-slate-400 uppercase mb-6">
+          Gratis · Sin registro · Sin costos
+        </p>
+        <h1 class="text-4xl sm:text-5xl font-bold text-slate-900 mb-4 tracking-tight">
+          Herramientas Online
         </h1>
-        <p class="text-lg text-slate-500 max-w-xl mx-auto">
-          Herramientas gratuitas para tu día a día. Sin registro, sin costos.
+        <p class="text-base text-slate-500 leading-relaxed">
+          Una colección de herramientas gratuitas para simplificar tu día a día.
         </p>
       </div>
     </header>
 
-    <!-- Tool Grid -->
-    <main class="max-w-5xl mx-auto px-4 pb-16">
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        <NuxtLink
-          v-for="tool in tools"
-          :key="tool.slug"
-          :to="tool.route"
-          class="group block bg-white rounded-2xl shadow-sm border border-slate-100 p-6 hover:shadow-lg hover:border-indigo-200 transition-all duration-200 hover:-translate-y-1 no-underline"
-        >
-          <!-- Icon -->
-          <div
-            class="w-14 h-14 rounded-xl flex items-center justify-center text-3xl mb-4"
-            :class="tool.iconBg"
+    <!-- Divider -->
+    <div class="max-w-4xl mx-auto px-6">
+      <div class="border-t border-slate-100" />
+    </div>
+
+    <!-- Main content with optional sidebars -->
+    <div class="flex gap-6 max-w-screen-xl mx-auto px-6 py-12">
+
+      <!-- Left sidebar ad (desktop) -->
+      <aside class="hidden lg:flex flex-col items-center gap-4 pt-2 flex-shrink-0">
+        <AdBannerSlot size="160x600" />
+      </aside>
+
+      <!-- Tool Grid -->
+      <main class="flex-1 min-w-0">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-4xl mx-auto">
+          <NuxtLink
+            v-for="tool in tools"
+            :key="tool.slug"
+            :to="tool.route"
+            class="group flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-6 no-underline transition-all duration-200 hover:border-slate-300 hover:shadow-md"
           >
-            {{ tool.icon }}
-          </div>
-
-          <!-- Content -->
-          <h2 class="text-lg font-bold text-slate-800 mb-2 group-hover:text-indigo-700 transition-colors">
-            {{ tool.name }}
-          </h2>
-          <p class="text-sm text-slate-500 leading-relaxed">
-            {{ tool.description }}
-          </p>
-
-          <!-- Tags -->
-          <div class="flex flex-wrap gap-1.5 mt-4">
-            <span
-              v-for="tag in tool.tags"
-              :key="tag"
-              class="text-xs px-2 py-0.5 rounded-full font-medium"
-              :class="tool.tagClass"
+            <div
+              class="w-12 h-12 rounded-xl flex items-center justify-center text-2xl"
+              :class="tool.iconBg"
             >
-              {{ tag }}
-            </span>
-          </div>
+              {{ tool.icon }}
+            </div>
+            <div class="flex-1">
+              <h2 class="text-base font-semibold text-slate-800 mb-1 group-hover:text-slate-900">
+                {{ tool.name }}
+              </h2>
+              <p class="text-sm text-slate-500 leading-relaxed">
+                {{ tool.description }}
+              </p>
+            </div>
+            <div class="flex items-center justify-between">
+              <div class="flex flex-wrap gap-1.5">
+                <span
+                  v-for="tag in tool.tags"
+                  :key="tag"
+                  class="text-xs px-2 py-0.5 rounded-md font-medium bg-slate-100 text-slate-500"
+                >
+                  {{ tag }}
+                </span>
+              </div>
+              <span class="text-slate-300 group-hover:text-slate-600 transition-colors text-lg">→</span>
+            </div>
+          </NuxtLink>
+        </div>
 
-          <!-- Arrow -->
-          <div class="mt-4 flex items-center text-sm font-semibold text-indigo-500 opacity-0 group-hover:opacity-100 transition-opacity">
-            Abrir herramienta →
-          </div>
-        </NuxtLink>
-      </div>
-    </main>
+        <!-- Mid-content banner (below cards) -->
+        <div class="flex justify-center mt-10">
+          <AdBannerSlot size="728x90" class="hidden sm:block" />
+          <AdBannerSlot size="320x50" class="block sm:hidden" />
+        </div>
+      </main>
+
+      <!-- Right sidebar ad (desktop) -->
+      <aside class="hidden lg:flex flex-col items-center gap-4 pt-2 flex-shrink-0">
+        <AdBannerSlot size="160x600" />
+      </aside>
+    </div>
 
     <!-- Footer -->
-    <footer class="py-8 text-center text-sm text-slate-400 border-t border-slate-100">
-      Herramientas Online · Gratis, sin registro · {{ new Date().getFullYear() }}
+    <footer class="max-w-screen-xl mx-auto px-6 pb-12">
+      <div class="border-t border-slate-100 pt-8 text-center text-sm text-slate-400">
+        Herramientas Online · {{ new Date().getFullYear() }}
+      </div>
     </footer>
   </div>
 </template>
@@ -81,9 +115,8 @@ const tools = [
     route: '/ruleta',
     icon: '🎡',
     iconBg: 'bg-indigo-50',
-    description: 'Crea y gira ruletas personalizadas. Agrega tus opciones, personaliza colores y deja que la ruleta decida. Ideal para sorteos y juegos.',
+    description: 'Crea y gira ruletas personalizadas. Agrega tus opciones, personaliza colores y deja que la ruleta decida.',
     tags: ['Sorteos', 'Juegos', 'Decisiones'],
-    tagClass: 'bg-indigo-50 text-indigo-600',
   },
   {
     slug: 'simulador-credito',
@@ -91,9 +124,8 @@ const tools = [
     route: '/simulador-credito',
     icon: '💰',
     iconBg: 'bg-green-50',
-    description: 'Calcula tu cuota mensual, total de intereses y tabla de amortización completa. Exporta a Excel o Google Sheets.',
+    description: 'Calcula tu cuota mensual, total de intereses y tabla de amortización. Exporta a Excel o Google Sheets.',
     tags: ['Finanzas', 'Préstamos', 'Excel'],
-    tagClass: 'bg-green-50 text-green-700',
   },
 ]
 </script>

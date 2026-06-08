@@ -7,7 +7,18 @@
     <v-card-text class="pa-4">
       <v-form ref="formRef" @submit.prevent="calculate">
         <v-row dense>
-          <v-col cols="12" sm="4">
+          <v-col cols="12" sm="3">
+            <v-select
+              v-model="currency"
+              :label="$t('form.currency')"
+              :items="currencyOptions"
+              item-title="label"
+              item-value="code"
+              hide-details="auto"
+              @update:model-value="onCurrencyChange"
+            />
+          </v-col>
+          <v-col cols="12" sm="3">
             <v-text-field
               v-model.number="amount"
               :label="$t('form.amount')"
@@ -16,12 +27,12 @@
               type="number"
               min="1"
               step="100"
-              prefix="$"
+              :prefix="currencySymbol"
               persistent-hint
               hide-details="auto"
             />
           </v-col>
-          <v-col cols="12" sm="4">
+          <v-col cols="12" sm="3">
             <v-text-field
               v-model.number="termMonths"
               :label="$t('form.termMonths')"
@@ -36,7 +47,7 @@
               hide-details="auto"
             />
           </v-col>
-          <v-col cols="12" sm="4">
+          <v-col cols="12" sm="3">
             <v-text-field
               v-model.number="annualRate"
               :label="$t('form.annualRate')"
@@ -87,8 +98,36 @@ const sim = computed(() => store.tabs.find(s => s.id === props.simulationId))
 const amount = ref<number | null>(sim.value?.amount ?? null)
 const termMonths = ref<number | null>(sim.value?.termMonths ?? null)
 const annualRate = ref<number | null>(sim.value?.annualRate ?? null)
+const currency = ref<string>(sim.value?.currency ?? 'USD')
 const computing = ref(false)
 const formRef = ref()
+
+const currencyOptions = [
+  { code: 'USD', label: 'USD – Dólar estadounidense', symbol: '$' },
+  { code: 'EUR', label: 'EUR – Euro (España)', symbol: '€' },
+  { code: 'MXN', label: 'MXN – Peso mexicano', symbol: '$' },
+  { code: 'COP', label: 'COP – Peso colombiano', symbol: '$' },
+  { code: 'ARS', label: 'ARS – Peso argentino', symbol: '$' },
+  { code: 'CLP', label: 'CLP – Peso chileno', symbol: '$' },
+  { code: 'PEN', label: 'PEN – Sol peruano', symbol: 'S/' },
+  { code: 'BRL', label: 'BRL – Real brasileño', symbol: 'R$' },
+  { code: 'UYU', label: 'UYU – Peso uruguayo', symbol: '$' },
+  { code: 'PYG', label: 'PYG – Guaraní paraguayo', symbol: '₲' },
+  { code: 'BOB', label: 'BOB – Boliviano', symbol: 'Bs.' },
+  { code: 'VES', label: 'VES – Bolívar venezolano', symbol: 'Bs.S' },
+  { code: 'CRC', label: 'CRC – Colón costarricense', symbol: '₡' },
+  { code: 'GTQ', label: 'GTQ – Quetzal guatemalteco', symbol: 'Q' },
+  { code: 'HNL', label: 'HNL – Lempira hondureño', symbol: 'L' },
+  { code: 'NIO', label: 'NIO – Córdoba nicaragüense', symbol: 'C$' },
+  { code: 'DOP', label: 'DOP – Peso dominicano', symbol: 'RD$' },
+  { code: 'CUP', label: 'CUP – Peso cubano', symbol: '$' },
+  { code: 'PAB', label: 'PAB – Balboa panameño', symbol: 'B/.' },
+  { code: 'HTG', label: 'HTG – Gourde haitiano', symbol: 'G' },
+]
+
+const currencySymbol = computed(
+  () => currencyOptions.find(c => c.code === currency.value)?.symbol ?? '$',
+)
 
 const amountRules = [
   (v: number | null) => (v !== null && v !== undefined && String(v) !== '') || t('form.validation.required'),
@@ -104,6 +143,10 @@ const rateRules = [
   (v: number) => v >= 0 || t('form.validation.positive'),
   (v: number) => v <= 100 || t('form.validation.rateMax'),
 ]
+
+function onCurrencyChange(code: string) {
+  store.setCurrency(props.simulationId, code)
+}
 
 async function calculate() {
   const { valid } = await formRef.value.validate()
@@ -123,6 +166,7 @@ async function calculate() {
       termMonths: Number(termMonths.value),
       annualRate: Number(annualRate.value),
     })
+    store.setCurrency(props.simulationId, currency.value)
     store.setResult(props.simulationId, result)
   }
   finally {
@@ -134,8 +178,10 @@ function clearForm() {
   amount.value = null
   termMonths.value = null
   annualRate.value = null
+  currency.value = 'USD'
   formRef.value?.reset()
   store.updateInputs(props.simulationId, { amount: null, termMonths: null, annualRate: null })
+  store.setCurrency(props.simulationId, 'USD')
 }
 
 watch(sim, (s) => {
@@ -143,6 +189,7 @@ watch(sim, (s) => {
     amount.value = s.amount
     termMonths.value = s.termMonths
     annualRate.value = s.annualRate
+    currency.value = s.currency ?? 'USD'
   }
 }, { immediate: false })
 </script>

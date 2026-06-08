@@ -1,5 +1,14 @@
 <template>
   <v-app-bar elevation="2" color="primary">
+    <template #prepend>
+      <v-btn
+        icon="mdi-arrow-left"
+        variant="text"
+        color="white"
+        title="Menú principal"
+        @click="navigateTo('/')"
+      />
+    </template>
     <v-app-bar-title>
       <div class="d-flex align-center ga-2">
         <v-icon icon="mdi-calculator-variant" size="28" />

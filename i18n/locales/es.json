@@ -8,6 +8,7 @@
     "amount": "Monto del préstamo",
     "termMonths": "Plazo (meses)",
     "annualRate": "Tasa de interés anual (%)",
+    "currency": "Moneda",
     "calculate": "Calcular",
     "clear": "Limpiar",
     "amountHint": "Ej: 10000",
@@ -39,6 +40,7 @@
     "interest": "Interés",
     "balance": "Saldo",
     "rowsPerPage": "Filas por página",
+    "downloadCsv": "Descargar CSV",
     "noData": "No hay datos. Ingresa los datos del préstamo y haz clic en Calcular."
   },
   "chart": {

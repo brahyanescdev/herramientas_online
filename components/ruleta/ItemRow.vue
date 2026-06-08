@@ -37,7 +37,7 @@
       @dblclick="startEditing"
     >{{ item.label }}</span>
     <button
-      class="opacity-0 group-hover:opacity-100 flex-shrink-0 w-6 h-6 flex items-center justify-center rounded-full hover:bg-red-100 hover:text-red-500 text-gray-300 transition-all text-lg leading-none"
+      class="flex-shrink-0 w-7 h-7 flex items-center justify-center rounded-full hover:bg-red-100 hover:text-red-500 text-gray-400 transition-all text-lg leading-none"
       :title="t('deleteItem')"
       @click="$emit('delete', item.id)"
     >×</button>

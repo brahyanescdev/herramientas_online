@@ -1,8 +1,18 @@
 <template>
   <v-card v-if="schedule.length > 0" class="mb-4">
-    <v-card-title class="text-subtitle-1 font-weight-bold pa-4 pb-2">
+    <v-card-title class="text-subtitle-1 font-weight-bold pa-4 pb-2 d-flex align-center">
       <v-icon icon="mdi-table" class="mr-2" />
       {{ $t('table.title') }}
+      <v-spacer />
+      <v-btn
+        size="small"
+        variant="tonal"
+        color="primary"
+        prepend-icon="mdi-download"
+        @click="downloadCsv"
+      >
+        {{ $t('table.downloadCsv') }}
+      </v-btn>
     </v-card-title>
     <v-card-text class="pa-0">
       <v-data-table
@@ -54,6 +64,7 @@ const store = useSimulationsStore()
 
 const sim = computed(() => store.tabs.find(s => s.id === props.simulationId))
 const schedule = computed(() => sim.value?.result?.schedule ?? [])
+const currency = computed(() => sim.value?.currency ?? 'USD')
 
 const headers = computed(() => [
   { title: t('table.period'), key: 'period', align: 'end' as const, sortable: false, width: '60px' },
@@ -66,9 +77,38 @@ const headers = computed(() => [
 function fmt(value: number): string {
   return new Intl.NumberFormat(locale.value === 'es' ? 'es-419' : 'en-US', {
     style: 'currency',
-    currency: 'USD',
+    currency: currency.value,
     minimumFractionDigits: 2,
   }).format(value)
+}
+
+function downloadCsv() {
+  const cols = [
+    t('table.period'),
+    t('table.payment'),
+    t('table.principal'),
+    t('table.interest'),
+    t('table.balance'),
+  ]
+  const rows = schedule.value.map(r => [
+    r.period,
+    r.payment.toFixed(2),
+    r.principal.toFixed(2),
+    r.interest.toFixed(2),
+    r.balance.toFixed(2),
+  ])
+
+  const csv = [cols, ...rows]
+    .map(row => row.map(cell => `"${cell}"`).join(','))
+    .join('\n')
+
+  const blob = new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8;' })
+  const url = URL.createObjectURL(blob)
+  const a = document.createElement('a')
+  a.href = url
+  a.download = `plan-pagos-${sim.value?.name ?? 'simulacion'}.csv`
+  a.click()
+  URL.revokeObjectURL(url)
 }
 </script>
 

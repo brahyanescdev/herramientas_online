@@ -23,6 +23,7 @@ export const useSimulationsStore = defineStore('simulations', () => {
       amount: null,
       termMonths: null,
       annualRate: null,
+      currency: 'USD',
       result: null,
       calculatedAt: null,
     }
@@ -61,6 +62,11 @@ export const useSimulationsStore = defineStore('simulations', () => {
     }
   }
 
+  function setCurrency(id: string, currency: string) {
+    const tab = tabs.value.find(t => t.id === id)
+    if (tab) tab.currency = currency
+  }
+
   function setResult(id: string, result: SimulationResult) {
     const tab = tabs.value.find(t => t.id === id)
     if (tab) {
@@ -84,6 +90,7 @@ export const useSimulationsStore = defineStore('simulations', () => {
     renameTab,
     setActiveTab,
     updateInputs,
+    setCurrency,
     setResult,
     init,
   }

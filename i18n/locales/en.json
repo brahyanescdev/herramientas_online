@@ -8,6 +8,7 @@
     "amount": "Loan Amount",
     "termMonths": "Term (months)",
     "annualRate": "Annual Interest Rate (%)",
+    "currency": "Currency",
     "calculate": "Calculate",
     "clear": "Clear",
     "amountHint": "e.g. 10000",
@@ -39,6 +40,7 @@
     "interest": "Interest",
     "balance": "Balance",
     "rowsPerPage": "Rows per page",
+    "downloadCsv": "Download CSV",
     "noData": "No data. Enter loan details and click Calculate."
   },
   "chart": {
